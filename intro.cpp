@@ -15,7 +15,7 @@ Source code --> Compiler (Sauce into Screw) --> Executable Program
 
 
 
-/*
+
 // First C++ Program
 #include <iostream>  // Input output functionality
 
@@ -24,11 +24,11 @@ int main() { // Starting point of the program (defining the function main as int
 
     return 0; // Successful termination
 }
-*/
 
 
 
-/*
+
+
 // Variables and Data Types
 #include <iostream>
 #include <string>
@@ -45,11 +45,11 @@ int main() {
 
     return 0;
 }
-*/
 
 
 
-/*
+
+
 // Taking user input
 #include <iostream>
 
@@ -62,7 +62,7 @@ int main() {
     std::cout << "Mass = " << mass << " kg\n";
     return 0;
 }
-*/
+
 
 
 
@@ -76,7 +76,6 @@ Requirements:
 
 KE = 1/2 mv^2
 */
-// Kinetic Energy Calculator
 #include <iostream>
 
 int main() {
