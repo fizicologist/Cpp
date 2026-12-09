@@ -26,6 +26,7 @@ int main() {
 }
 
 
+
 /*
 Assignment Operators are of 5 types too as same as that of arithmetic Operators
 suppose we want to change the value of variable x such that x_new = operation(x_old, value)
@@ -140,7 +141,19 @@ int main() {
     int x = 5;
 
     bool isValue = (x > 10 && ++x > 5); // second term never gets evaluated because it can't be true
-    std::cout << isValue; 
+    std::cout << isValue << "\n"; 
+
+
+    // MIXED BOOLEAN CONCEPT
+    x = 4;
+    int y = 10;
+
+    bool A = (x * 2 + 2 == y);
+    bool B = (x > 5 && ++x > 3);
+    bool C = (y == 10 || ++x > 5);
+
+    std::cout << A << " " << B << " "
+            << C << " " << x;
 
     return 0;
 }

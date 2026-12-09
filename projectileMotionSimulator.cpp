@@ -49,25 +49,76 @@ After completing the basic version:
 #include <iostream>
 #include <cmath>
 
-int main() {
+bool isClose(double x, double n) {
+    double tolerance = 1e-10;
+    return std::abs(x - n) < tolerance;
+}
 
+void projectileLauncher(double initialVelocity, double launchAngle) {
     // Define constants
-
-    // Declare variables
-
-    // Take user input
-
-    // Validate inputs
+    double g = 9.81; // m/s^2
 
     // Convert degrees to radians
+    double Q_rad = M_PI*launchAngle/180; // Radians
 
     // Calculate time of flight
+    double timeOfFlight = 2 * initialVelocity * std::sin(Q_rad) / g;
 
     // Calculate horizontal range
+    double horizontalRange = std::pow(initialVelocity, 2) * std::sin(2 * Q_rad) / g;
 
     // Calculate maximum height
+    double maximumHeight = std::pow(initialVelocity * std::sin(Q_rad), 2) / (2 * g);
 
+    if (isClose(horizontalRange, 0)) {
+        horizontalRange = 0;
+    }
     // Display results
+    std::cout << "\n\\**********WAIT*********/\n\1. Calculated time of flight (in seconds): " << timeOfFlight
+    <<  
+    " s\n2. Calculated horizontal range (in meters): " << horizontalRange
+    << " m\n3. Calculated maximum height (in meters): " << maximumHeight << " m\n\n\n";
+}
+
+
+int main() {
+
+    std::cout << "*************PROJECTILE MOTION TRAJECTORY CALCULATOR*************\n\n\n";
+
+    // Declare variables
+    double initialVelocity, launchAngle;
+
+    while(true) {
+        // Take user input
+        std::cout << "Enter the Initial launch speed of the projectile (m/s): ";
+        if (!(std::cin >> initialVelocity)) {
+            std::cout << "Invalid input!\n";
+            return 1;
+        }
+
+        std::cout << "Enter launch angle (degrees): ";
+        if (!(std::cin >> launchAngle)) {
+            std::cout << "Invalid input!\n";
+            return 1;
+        }
+
+        // Validate inputs
+        if (launchAngle <= 0 || initialVelocity <= 0 || launchAngle > 90) {
+            std::cout << "\nWrong input, please check your values!\nLaunch Speed must be greater than zero and launch angle must lie between zero to 90deg:\n\n";
+            continue;
+        }
+
+        projectileLauncher(initialVelocity, launchAngle);
+        char choice;
+
+        std::cout << "\nCalculate again? (y/n): ";
+        std::cin >> choice;
+
+        if (choice != 'y' && choice != 'Y') {
+            break;
+        }
+    }
+
 
     return 0;
 }
